@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SecureVault</title>
+<style>
+body {
+  background:#101114;
+  color:white;
+  font-family:Arial;
+  text-align:center;
+  padding:25px 15px;
+}
+h1 {color:#d8b45b;}
+.box {
+  background:#202127;
+  padding:20px;
+  border-radius:15px;
+  max-width:400px;
+  margin:auto;
+}
+input {
+  width:90%;
+  padding:13px;
+  margin:8px;
+  border-radius:8px;
+  border:1px solid #555;
+  background:#111;
+  color:white;
+}
+button {
+  background:#d8b45b;
+  border:0;
+  padding:12px 20px;
+  border-radius:8px;
+  margin:5px;
+  font-weight:bold;
+}
+.entry {
+  background:#303139;
+  padding:12px;
+  margin-top:12px;
+  border-radius:8px;
+  overflow-wrap:anywhere;
+}
+</style>
+</head>
+<body>
+<h1>⬡ SecureVault</h1>
+<p>Your Password Store</p>
+
+<div class="box">
+<h3>Save Password</h3>
+<input id="site" placeholder="App / Website Name">
+<input id="user" placeholder="Username / Email">
+<input id="pass" type="password" placeholder="Password">
+<button onclick="save()">Save Password</button>
+<div id="list"></div>
+</div>
+
+<script>
+let entries=[];
+
+function save(){
+ let site=document.getElementById("site").value;
+ let user=document.getElementById("user").value;
+ let pass=document.getElementById("pass").value;
+
+ if(!site || !user || !pass){
+ alert("Fill all fields");
+ return;
+ }
+
+ entries.push({site,user,pass,show:false});
+ document.getElementById("site").value="";
+ document.getElementById("user").value="";
+ document.getElementById("pass").value="";
+ render();
+}
+
+function render(){
+ let list=document.getElementById("list");
+ list.innerHTML="";
+ entries.forEach((e,i)=>{
+ let div=document.createElement("div");
+ div.className="entry";
+ let title=document.createElement("b");
+ title.textContent=e.site;
+ let account=document.createElement("p");
+ account.textContent=e.user;
+ let secret=document.createElement("p");
+ secret.textContent=e.show?e.pass:"••••••••";
+ let show=document.createElement("button");
+ show.textContent=e.show?"Hide":"Show";
+ show.onclick=()=>{e.show=!e.show;render()};
+ let del=document.createElement("button");
+ del.textContent="Delete";
+ del.onclick=()=>{entries.splice(i,1);render()};
+ div.append(title,account,secret,show,del);
+ list.appendChild(div);
+ });
+}
+</script>
+</body>
+</html>
